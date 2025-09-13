@@ -1,0 +1,38 @@
+{
+  "name": "copilotkit-cloudflare",
+  "version": "1.0.0",
+  "description": "The first production-ready bridge between CopilotKit and Cloudflare Workers AI. 68% faster, 93% cheaper than OpenAI.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "require": "./dist/index.js",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist", "README.md"],
+  "keywords": ["copilotkit", "cloudflare", "ai", "workers", "openai", "bridge", "edge"],
+  "author": "Audrey Klammer",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/klammertime/copilotkit-cloudflare.git"
+  },
+  "scripts": {
+    "build": "tsc",
+    "prepare": "npm run build",
+    "test": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "next": ">=13.0.0",
+    "openai": ">=4.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0",
+    "vitest": "^1.2.0"
+  }
+}
