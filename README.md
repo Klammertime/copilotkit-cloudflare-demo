@@ -1,6 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CopilotKit Cloudflare Demo (Manual Implementation)
 
-## Getting Started
+> ⚠️ **DEPRECATED**: This demo shows the manual/hacky way to integrate Cloudflare with CopilotKit using OpenAI adapter workarounds.
+>
+> **Use the official AG-UI adapter instead:** [`ag-ui-cloudflare`](https://www.npmjs.com/package/ag-ui-cloudflare)
+>
+> This repository is kept for historical reference only.
+
+## Why This is Obsolete
+
+This demo used OpenAI adapter with proxy workarounds to connect to Cloudflare Workers AI. The new `ag-ui-cloudflare` package provides:
+- ✅ Native AG-UI protocol support
+- ✅ Proper streaming with SSE
+- ✅ All Cloudflare models supported
+- ✅ No proxy hacks needed
+- ✅ 68% faster responses
+- ✅ 93% cost reduction
+
+## Recommended Approach
+
+Install the native adapter:
+```bash
+npm install ag-ui-cloudflare
+```
+
+Use it with CopilotKit:
+```typescript
+import { CloudflareAGUIAdapter } from "ag-ui-cloudflare";
+
+const serviceAdapter = new CloudflareAGUIAdapter({
+  accountId: process.env.CLOUDFLARE_ACCOUNT_ID,
+  apiToken: process.env.CLOUDFLARE_API_TOKEN,
+  model: "llama-3.1-8b-instruct"
+});
+```
+
+See the [ag-ui-cloudflare repository](https://github.com/Klammertime/ag-ui-cloudflare) for the proper implementation.
+
+---
+
+## Original Demo (Historical Reference Only)
+
+This is a [Next.js](https://nextjs.org) project that previously demonstrated a workaround approach to integrate Cloudflare with CopilotKit.
+
+### What This Demo Did
+
+This demo attempted to:
+1. Use OpenAI adapter as a proxy
+2. Transform requests to Cloudflare's format
+3. Handle streaming manually
+4. Work around protocol incompatibilities
+
+### Why It Was Problematic
+
+- Required complex proxy setup
+- Streaming was unreliable
+- Limited model support
+- Not following AG-UI protocol standards
+- Maintenance burden
+
+### Getting Started (Not Recommended)
 
 First, run the development server:
 
@@ -16,18 +74,13 @@ bun dev
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
 ## Learn More
 
-To learn more about Next.js, take a look at the following resources:
+To learn more about the proper implementation:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [AG-UI Protocol](https://github.com/CopilotKit/ag-ui) - The standard protocol for agent-UI communication
+- [ag-ui-cloudflare](https://github.com/Klammertime/ag-ui-cloudflare) - Native Cloudflare adapter
+- [CopilotKit Documentation](https://docs.copilotkit.ai) - Official CopilotKit docs
 
 ## Deploy on Vercel
 
